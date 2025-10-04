@@ -41,6 +41,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.BottomSheetScaffold
@@ -48,6 +51,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -610,6 +614,7 @@ fun SearchScreen(onSearch: (String) -> Unit) {
                         onClick = {
                             isAskingChoice = false
                         },
+                        modifier = Modifier.width(300.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6A5AE0))
                     ) {
                         Text("Enter city name", color = Color.White)
@@ -619,6 +624,7 @@ fun SearchScreen(onSearch: (String) -> Unit) {
                         onClick = {
                             launcher.launch(permission.ACCESS_FINE_LOCATION)
                         },
+                        modifier = Modifier.width(300.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4A90E2))
                     ) {
                         Text("Use current location", color = Color.White)
@@ -631,19 +637,35 @@ fun SearchScreen(onSearch: (String) -> Unit) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(top = 40.dp, start = 16.dp, end = 16.dp),
+                        .padding(top = 10.dp, start = 16.dp, end = 16.dp),
                     verticalArrangement = Arrangement.Top,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    SearchTextField(onSearch)
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Button(
-                        onClick = { isAskingChoice = true },
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF45478B))
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        contentAlignment = Alignment.CenterEnd
                     ) {
-                        Text("Back to options", color = Color.White)
+                        FloatingActionButton(
+                            onClick = { isAskingChoice = true },
+                            containerColor = Color(0xFF45478B),
+                            shape = CircleShape,
+                            modifier = Modifier.size(48.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                contentDescription = "Back",
+                                tint = Color.White
+                            )
+                        }
                     }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    SearchTextField(onSearch)
                 }
+
             }
         }
     }
